@@ -497,4 +497,36 @@ document.querySelectorAll('[data-tool]').forEach(a=>a.addEventListener('click',(
   if(a)box.style.display=a.dataset.tool==='girar'?'flex':'none';},true);
 })();
 </script>
+
+<style>
+#giroPreview{display:none;margin:22px 0;background:#17171c;border:1px solid #26262c;border-radius:22px;padding:22px;text-align:center}
+#giroCanvas{max-width:min(420px,86vw);background:#fff;border-radius:8px;box-shadow:0 18px 50px rgba(0,0,0,.45);transition:transform .12s linear}
+</style>
+<script>
+(function(){
+ const box=document.createElement('div');box.id='giroPreview';
+ box.innerHTML='<div class="mono" style="margin-bottom:16px">Prévia do documento girando</div><div style="display:flex;gap:22px;justify-content:center;flex-wrap:wrap"><canvas id="giroCanvas"></canvas><canvas id="giroCanvas2"></canvas></div><p style="color:#a1a1aa">Arraste a rodinha e veja a página girar de verdade.</p>';
+ const f=document.getElementById('ferramenta');
+ f.insertBefore(box,document.getElementById('toolStatus'));
+ async function previa(file){
+  try{const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+   for(const [num,id] of [[1,'giroCanvas'],[2,'giroCanvas2']]){
+    if(num>pdf.numPages)break;
+    const pg=await pdf.getPage(num),vp=pg.getViewport({scale:1.1}),cv=document.getElementById(id);
+    cv.width=vp.width;cv.height=vp.height;cv.style.maxWidth='min(340px,80vw)';cv.style.background='#fff';cv.style.borderRadius='8px';
+    await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;}
+   box.style.display='block';}catch(e){}
+ }
+ document.getElementById('toolArq').addEventListener('change',e=>{
+  if(document.getElementById('toolTitulo').textContent.includes('Girar')&&e.target.files[0])previa(e.target.files[0]);});
+ const dial=document.getElementById('dial'),range=document.getElementById('giroRange');
+ function gira(){const a=range?range.value:0;['giroCanvas','giroCanvas2'].forEach(id=>{const c=document.getElementById(id);if(c)c.style.transform='rotate('+a+'deg)'})}
+ if(range)range.addEventListener('input',gira);
+ document.getElementById('giroMais').addEventListener('click',()=>setTimeout(gira,20));
+ document.getElementById('giroMenos').addEventListener('click',()=>setTimeout(gira,20));
+ if(dial)dial.addEventListener('pointermove',()=>setTimeout(gira,20));
+ document.addEventListener('click',e=>{const a=e.target.closest('[data-tool]');
+  if(a&&a.dataset.tool!=='girar')box.style.display='none';},true);
+})();
+</script>
 </body></html>
