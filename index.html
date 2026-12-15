@@ -529,4 +529,25 @@ document.querySelectorAll('[data-tool]').forEach(a=>a.addEventListener('click',(
   if(a&&a.dataset.tool!=='girar')box.style.display='none';},true);
 })();
 </script>
+
+<script>
+// prévia aparece ao enviar o arquivo no Girar, sem depender de ordem
+(function(){
+ let ultimo=null;
+ async function mostrar(file){
+  if(!file)return;ultimo=file;
+  try{const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+   const pg=await pdf.getPage(1),vp=pg.getViewport({scale:1.3}),cv=document.getElementById('giroCanvas');
+   cv.width=vp.width;cv.height=vp.height;
+   await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
+   document.getElementById('giroPreview').style.display='block';
+  }catch(e){document.getElementById('toolStatus').textContent='Não consegui mostrar a prévia desse PDF.'}
+ }
+ document.getElementById('toolArq').addEventListener('change',e=>{
+  if(document.getElementById('toolTitulo').textContent.includes('Girar'))mostrar(e.target.files[0]);
+  else ultimo=e.target.files[0];});
+ document.addEventListener('click',e=>{const a=e.target.closest('[data-tool]');
+  if(a&&a.dataset.tool==='girar'&&ultimo)setTimeout(()=>mostrar(ultimo),80);},true);
+})();
+</script>
 </body></html>
