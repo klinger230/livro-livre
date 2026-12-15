@@ -3622,6 +3622,8 @@
               const url = URL.createObjectURL(blob);
               baixarBlob(blob, "capa." + ext);
               coverHtml = '<div class="cover-preview-wrap"><img src="' + url + '" alt="Capa extraída"><div><strong>Capa extraída e baixada!</strong><p style="font-size:13px;color:var(--text-secondary)">Arquivo: capa.' + escHtml(ext) + "</p></div></div>";
+            } else {
+              coverHtml = '<p style="margin-top:14px;color:var(--text-secondary)">Este EPUB não tem capa embutida — a contagem acima é do texto dele.</p>';
             }
             resBox.innerHTML = '<div class="kpi-row">' +
               '<div class="kpi-mini"><div class="kpi-mini-label">Palavras</div><div class="kpi-mini-val">' + palavras.toLocaleString("pt-BR") + "</div></div>" +
