@@ -1895,11 +1895,12 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     padding:13px 8px; font-size:17px; font-weight:700; min-height:54px;
     line-height:1.25;
   }
-  .ei-segmentado button + button{border-left:1.5px solid var(--border)}
+  #epubImagemPanel .ei-segmentado button + button{border-left:1.5px solid var(--border)}
   .ei-segmentado button small{display:block; font-size:13px; font-weight:600; color:var(--text-muted)}
-  .ei-segmentado button[aria-pressed="true"]{background:var(--accent); color:#fff}
-  [data-theme="dark"] .ei-segmentado button[aria-pressed="true"]{color:#1C1917}
-  .ei-segmentado button[aria-pressed="true"] small{color:inherit; opacity:.85}
+  #epubImagemPanel .ei-segmentado button[aria-pressed="true"]{background:var(--accent); color:#fff}
+  #epubImagemPanel .ei-segmentado button:hover:not([aria-pressed="true"]){background:var(--accent-soft)}
+  [data-theme="dark"] #epubImagemPanel .ei-segmentado button[aria-pressed="true"]{color:#1C1917}
+  #epubImagemPanel .ei-segmentado button[aria-pressed="true"] small{color:inherit; opacity:.85}
   .ei-dica-opcoes{color:var(--text-muted); font-size:14.5px; margin:14px 0 0}
 
   /* ---------- área de envio ---------- */
@@ -1909,7 +1910,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     padding:44px 24px 38px; margin:0 0 22px;
     transition:border-color .15s, background .15s;
   }
-  .ei-dropzone.ei-arrastando{border-color:var(--accent); background:var(--accent-soft)}
+  #epubImagemPanel .ei-dropzone.ei-arrastando{border-color:var(--accent); background:var(--accent-soft)}
   .ei-dropzone .ei-icone{color:var(--accent); margin-bottom:14px}
   .ei-dropzone .ei-frase{font-size:21px; font-weight:700; margin:0 0 6px}
   .ei-dropzone .ei-frase2{color:var(--text-secondary); margin:0 0 22px; font-size:16.5px}
@@ -1919,8 +1920,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     padding:15px 30px; font-size:18px; font-weight:800; min-height:56px;
     text-decoration:none;
   }
-  [data-theme="dark"] .ei-btn-principal{color:#1C1917}
-  .ei-btn-principal:hover:not(:disabled){background:var(--accent-hover)}
+  [data-theme="dark"] #epubImagemPanel .ei-btn-principal{color:#1C1917}
+  #epubImagemPanel .ei-btn-principal:hover:not(:disabled){background:var(--accent-hover)}
   #epubImagemPanel .ei-btn-secundario {
     display:inline-flex; align-items:center; justify-content:center; gap:10px;
     background:var(--surface); color:var(--text);
@@ -1928,8 +1929,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     padding:14px 26px; font-size:17px; font-weight:700; min-height:54px;
     text-decoration:none;
   }
-  .ei-btn-secundario:hover:not(:disabled){border-color:var(--accent); color:var(--accent-hover)}
-  [data-theme="dark"] .ei-btn-secundario:hover:not(:disabled){color:var(--accent)}
+  #epubImagemPanel .ei-btn-secundario:hover:not(:disabled){border-color:var(--accent); color:var(--accent-hover)}
+  [data-theme="dark"] #epubImagemPanel .ei-btn-secundario:hover:not(:disabled){color:var(--accent)}
   .ei-ou{display:flex; align-items:center; gap:14px; color:var(--text-muted); margin:24px auto 20px; max-width:420px;
     font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase}
   .ei-ou::before,.ei-ou::after{content:""; flex:1; border-top:1px solid var(--border)}
@@ -1983,7 +1984,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     background:transparent; color:var(--danger); border:1.5px solid var(--danger);
     border-radius:12px; padding:12px 24px; font-size:16.5px; font-weight:700; min-height:52px;
   }
-  .ei-btn-parar:hover:not(:disabled){background:var(--danger-soft)}
+  #epubImagemPanel .ei-btn-parar:hover:not(:disabled){background:var(--danger-soft)}
 
   /* ---------- resumo e resultados ---------- */
   #epubImagemPanel .ei-resumo {
@@ -2019,19 +2020,19 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     padding:10px 12px; font-size:15px; font-weight:800; min-height:46px;
     text-decoration:none;
   }
-  .ei-btn-baixar:hover{background:var(--accent); color:#fff}
-  [data-theme="dark"] .ei-btn-baixar:hover{color:#1C1917}
+  #epubImagemPanel .ei-btn-baixar:hover{background:var(--accent); color:#fff}
+  [data-theme="dark"] #epubImagemPanel .ei-btn-baixar:hover{color:#1C1917}
 
   .ei-oculto{display:none !important}
   @media (max-width:560px){
     .ei-wrap{padding:0 16px}
     main{padding-top:26px}
     .ei-opcoes{grid-template-columns:1fr; gap:16px}
-    .ei-cartao{padding:18px 16px}
-    .ei-dropzone{padding:34px 16px 30px}
+    #epubImagemPanel .ei-cartao{padding:18px 16px}
+    #epubImagemPanel .ei-dropzone{padding:34px 16px 30px}
     .ei-livro-info{gap:14px}
-    .ei-livro-capa{width:52px; height:74px}
-    .ei-grade{grid-template-columns:repeat(2,1fr); gap:12px}
+    #epubImagemPanel .ei-livro-capa{width:52px; height:74px}
+    #epubImagemPanel .ei-grade{grid-template-columns:repeat(2,1fr); gap:12px}
     .ei-badge-simulador{display:none}
     .ei-acoes-livro .ei-btn-principal,.ei-acoes-livro .ei-btn-secundario{flex:1 1 100%}
     .ei-resultados-topo .ei-btn-principal{flex:1 1 100%}
